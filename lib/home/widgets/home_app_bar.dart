@@ -1,10 +1,9 @@
 import 'dart:async';
 
 import 'package:behaviour/behaviour.dart';
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:qr_code_generator/features/style/notifiers/style_settings.dart';
 import 'package:qr_code_generator/home/behaviours/download_qr_code.dart';
 import 'package:qr_code_generator/home/behaviours/get_qr_image.dart';
@@ -61,21 +60,11 @@ class _HomeAppBarState extends State<HomeAppBar> {
     });
   }
 
-  Future<void> saveQrCode() async {
-    final s = AppLocalizations.of(context)!;
-    final outputPath = await FilePicker.platform.saveFile(
-      dialogTitle: s.saveQrDialogTitle,
-      fileName: 'qr-code.png',
-    );
-
-    if (!mounted) return;
-    if (outputPath == null) return;
-
+  Future<void> saveQrCode() {
     return getQrCode((qrCode) {
       return GetIt.I<SaveQrCode>()(
         SaveQrCodeParams(
-          translations: s,
-          outputPath: outputPath,
+          translations: AppLocalizations.of(context)!,
           qrCode: qrCode,
         ),
       );

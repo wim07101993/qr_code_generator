@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=QR-code generator
+Comment=Generate QR codes for text, links and payment requests
+Exec=qr_code_generator
+Icon=com.wimvanlaer.qr_code_generator
+Terminal=false
+Categories=Utility;
+Keywords=QR;QR-code;barcode;EPC;SEPA;payment;

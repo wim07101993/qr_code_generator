@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:behaviour/behaviour.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:qr_code_generator/features/style/behaviours/get_embedded_image_file_path.dart';
 import 'package:qr_code_generator/shared/shared_preferences/keys.dart';
 import 'package:shared_preferences/shared_preferences.dart';

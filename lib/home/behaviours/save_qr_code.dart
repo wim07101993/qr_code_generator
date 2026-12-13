@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:behaviour/behaviour.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:qr_code_generator/features/style/notifiers/style_settings.dart';
 import 'package:qr_code_generator/shared/l10n/localization.dart';
 
@@ -19,7 +19,12 @@ class SaveQrCode extends Behaviour<SaveQrCodeParams, void> {
     if (qrImage == null) {
       return;
     }
-    await File(input.outputPath).writeAsBytes(qrImage.buffer.asUint8List());
+    await FilePicker.saveFile(
+      dialogTitle: input.translations.saveQrDialogTitle,
+      fileName: 'qr-code.png',
+      mimeType: 'image/png',
+      bytes: qrImage.buffer.asUint8List(),
+    );
   }
 }
 
@@ -27,10 +32,8 @@ class SaveQrCodeParams {
   const SaveQrCodeParams({
     required this.qrCode,
     required this.translations,
-    required this.outputPath,
   });
 
   final QrPainter qrCode;
   final AppLocalizations translations;
-  final String outputPath;
 }

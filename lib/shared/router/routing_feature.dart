@@ -50,7 +50,7 @@ class RoutingFeature extends Feature {
   }
 
   Future<void> loadLastUsedQrCode() async {
-    return GetIt.I<GetLastUsedQrCodeType>()().thenWhen(
+    return await GetIt.I<GetLastUsedQrCodeType>()().thenWhen(
       (exception) {},
       (value) async {
         await value.feature?.ensureInstalled();

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.wimvanlaer.qr_code_generator</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>QR-code generator</name>
+  <summary>Generate QR codes for text, links and payment requests</summary>
+  <developer id="com.wimvanlaer">
+    <name>Wim Van Laer</name>
+  </developer>
+  <description>
+    <p>
+      Generate QR codes from text, such as a link, or create a payment request
+      as an EPC (SEPA) QR code that banking apps can scan.
+    </p>
+    <p>
+      The look of the QR code can be styled, with custom colors, shapes and an
+      embedded image, and the result can be saved as a PNG or shared.
+    </p>
+  </description>
+  <launchable type="desktop-id">com.wimvanlaer.qr_code_generator.desktop</launchable>
+  <url type="homepage">https://github.com/wim07101993/qr_code_generator</url>
+  <url type="bugtracker">https://github.com/wim07101993/qr_code_generator/issues</url>
+  <url type="vcs-browser">https://github.com/wim07101993/qr_code_generator</url>
+  <content_rating type="oars-1.1"/>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+</component>

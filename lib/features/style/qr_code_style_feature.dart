@@ -1,4 +1,3 @@
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter_app_base/flutter_app_base.dart';
 import 'package:qr_code_generator/features/style/behaviours/get_embedded_image.dart';
 import 'package:qr_code_generator/features/style/behaviours/load_style_settings.dart';
@@ -17,7 +16,6 @@ class QrCodeStyleFeature extends Feature {
       () => StyleSettingsNotifier(),
       dispose: (notifier) => notifier.dispose(),
     );
-    GetIt.I.registerLazySingleton(() => FilePicker.platform);
 
     GetIt.I.registerFactoryAsync(
       () async => LoadStyleSettings(
@@ -53,10 +51,7 @@ class QrCodeStyleFeature extends Feature {
       ),
     );
     GetIt.I.registerFactory(
-      () => PickFile(
-        monitor: GetIt.I(),
-        filePicker: GetIt.I(),
-      ),
+      () => PickFile(monitor: GetIt.I()),
     );
   }
 
