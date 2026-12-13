@@ -36,9 +36,14 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v6
           
+      # windows-latest no longer ships unzip, which flutter-action needs to
+      # extract the SDK: https://github.com/subosito/flutter-action/issues/408
+      - name: Install unzip
+        run: choco install unzip -y
+
       - name: Install flutter
         uses: subosito/flutter-action@v2
-      
+
       - run: flutter doctor -v
       - run: flutter pub get
       
