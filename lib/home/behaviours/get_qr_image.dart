@@ -52,7 +52,7 @@ class GetQrImage extends Behaviour<GetQrImageParams, QrPainter?> {
 
     final imageCompleter = Completer<Image?>();
     decodeImageFromList(bytes, (result) => imageCompleter.complete(result));
-    return imageCompleter.future;
+    return await imageCompleter.future;
   }
 }
 

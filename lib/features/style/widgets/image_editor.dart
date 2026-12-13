@@ -1,6 +1,6 @@
 import 'package:behaviour/behaviour.dart';
-import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:qr_code_generator/features/style/behaviours/get_embedded_image.dart';
 import 'package:qr_code_generator/features/style/behaviours/pick_file.dart';
 import 'package:qr_code_generator/features/style/behaviours/remove_embedded_image.dart';

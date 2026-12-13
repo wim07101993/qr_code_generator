@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:qr_code_generator/features/style/widgets/color_picker_dialog.dart';
 import 'package:qr_code_generator/shared/l10n/localization.dart';
 

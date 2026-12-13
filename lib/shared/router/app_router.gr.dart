@@ -1,3 +1,4 @@
+// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
 // **************************************************************************
@@ -13,10 +14,7 @@ part of 'app_router.dart';
 /// [EpcQrCodeScreen]
 class EpcQrCodeRoute extends PageRouteInfo<void> {
   const EpcQrCodeRoute({List<PageRouteInfo>? children})
-      : super(
-          EpcQrCodeRoute.name,
-          initialChildren: children,
-        );
+    : super(EpcQrCodeRoute.name, initialChildren: children);
 
   static const String name = 'EpcQrCodeRoute';
 
@@ -32,10 +30,7 @@ class EpcQrCodeRoute extends PageRouteInfo<void> {
 /// [HomeScreen]
 class HomeRoute extends PageRouteInfo<void> {
   const HomeRoute({List<PageRouteInfo>? children})
-      : super(
-          HomeRoute.name,
-          initialChildren: children,
-        );
+    : super(HomeRoute.name, initialChildren: children);
 
   static const String name = 'HomeRoute';
 
@@ -51,10 +46,7 @@ class HomeRoute extends PageRouteInfo<void> {
 /// [StyleScreen]
 class StyleRoute extends PageRouteInfo<void> {
   const StyleRoute({List<PageRouteInfo>? children})
-      : super(
-          StyleRoute.name,
-          initialChildren: children,
-        );
+    : super(StyleRoute.name, initialChildren: children);
 
   static const String name = 'StyleRoute';
 
@@ -70,10 +62,7 @@ class StyleRoute extends PageRouteInfo<void> {
 /// [TextQrCodeScreen]
 class TextQrCodeRoute extends PageRouteInfo<void> {
   const TextQrCodeRoute({List<PageRouteInfo>? children})
-      : super(
-          TextQrCodeRoute.name,
-          initialChildren: children,
-        );
+    : super(TextQrCodeRoute.name, initialChildren: children);
 
   static const String name = 'TextQrCodeRoute';
 

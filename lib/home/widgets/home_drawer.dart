@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_app_base/flutter_app_base.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:qr_code_generator/shared/l10n/localization.dart';
 import 'package:qr_code_generator/shared/router/notifier/current_qr_code_type_notifier.dart';
 import 'package:qr_code_generator/shared/router/notifier/is_updating_style_notifier.dart';

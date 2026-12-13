@@ -1,10 +1,10 @@
 import 'dart:math';
 
 import 'package:flex_color_picker/flex_color_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
-export 'package:flutter/material.dart' show Color, Size;
+export 'package:material_ui/material_ui.dart' show Color, Size;
 export 'package:qr_flutter/qr_flutter.dart';
 
 class StyleSettingsNotifier extends ValueNotifier<StyleSettings> {

@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:behaviour/behaviour.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:qr_code_generator/shared/l10n/exception_extensions.dart';
 
 extension ExceptionOrLocalizationExtension<TSuccess>

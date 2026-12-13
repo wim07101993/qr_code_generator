@@ -5,6 +5,8 @@ on:
 
 env:
   WEB_ARTIFACT_ZIP: qr_code_generator-web.zip
+  FLATPAK_ARTIFACT: linux-flatpak
+  FLATPAK_BUNDLE: qr_code_generator.flatpak
   
 jobs:
   github-release:
@@ -34,6 +36,14 @@ jobs:
           workflow_conclusion: success
           branch: main
           name: ${{ vars.LINUX_ARTIFACT }}
+
+      - name: Download linux Flatpak 📦
+        uses: dawidd6/action-download-artifact@v20
+        with:
+          workflow: build-linux.yml
+          workflow_conclusion: success
+          branch: main
+          name: ${{ env.FLATPAK_ARTIFACT }}
           
       - name: Download windows 🪟
         uses: dawidd6/action-download-artifact@v20
@@ -62,4 +72,4 @@ jobs:
       - name: create release
         uses: ncipollo/release-action@v1
         with:
-          artifacts: "${{ vars.ANDROID_APK_ARTIFACT_PATH }},${{ vars.ANDROID_APP_BUNDLE_ARTIFACT_PATH }},${{ vars.LINUX_TARBALL_ARTIFACT_PATH }},${{ vars.WINDOWS_INSTALLER_ARTIFACT_PATH }},${{ env.WEB_ARTIFACT_ZIP }}"
+          artifacts: "${{ vars.ANDROID_APK_ARTIFACT_PATH }},${{ vars.ANDROID_APP_BUNDLE_ARTIFACT_PATH }},${{ vars.LINUX_TARBALL_ARTIFACT_PATH }},${{ env.FLATPAK_BUNDLE }},${{ vars.WINDOWS_INSTALLER_ARTIFACT_PATH }},${{ env.WEB_ARTIFACT_ZIP }}"

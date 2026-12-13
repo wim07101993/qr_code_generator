@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:qr_code_generator/qr_data_controller.dart';
 import 'package:qr_code_generator/shared/widgets/styled_qr_code.dart';
 

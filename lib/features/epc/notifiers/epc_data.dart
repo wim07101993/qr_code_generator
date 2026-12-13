@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:qr_code_generator/features/epc/notifiers/epc_character_set.dart';
 import 'package:qr_code_generator/features/epc/notifiers/epc_version.dart';
-import 'package:qr_code_generator/shared/function_tree_extensions.dart';
+import 'package:qr_code_generator/shared/dendrocas_extensions.dart';
 
 export 'package:qr_code_generator/features/epc/notifiers/epc_character_set.dart';
 export 'package:qr_code_generator/features/epc/notifiers/epc_version.dart';
@@ -308,7 +308,7 @@ extension StringExtensions on String {
 
   int? tryConvertToAmountInCents() {
     final amount = tryInterpret();
-    if (amount == null) {
+    if (amount == null || !amount.isFinite) {
       return null;
     }
     return (amount * 100).round();
