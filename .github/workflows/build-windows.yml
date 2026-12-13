@@ -21,7 +21,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
           
       # windows-latest no longer ships unzip, which flutter-action needs to
       # extract the SDK: https://github.com/subosito/flutter-action/issues/408
