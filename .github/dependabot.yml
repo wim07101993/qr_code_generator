@@ -1,0 +1,28 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: pub
+    directory: /
+    schedule:
+      interval: weekly
+    # Update pubspec.lock within the ranges in pubspec.yaml and leave the
+    # ranges themselves alone.
+    versioning-strategy: increase-if-necessary
+    ignore:
+      # Major versions are bumped by hand: Dependabot would rewrite the
+      # ">=X.0.0 <Y.0.0" ranges as "^Y.0.0", and a major usually needs code
+      # changes and regenerated sources (build_runner, gen-l10n) anyway.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      pub:
+        patterns:
+          - "*"

@@ -2,34 +2,21 @@ name: Build mac-os
 
 on:
   workflow_call:
+    inputs:
+      version:
+        description: Version name (MAJOR.MINOR.PATCH). Without it the version in pubspec.yaml is used.
+        type: string
+        default: ''
+      build-number:
+        description: Build number, required together with version.
+        type: string
+        default: ''
   workflow_dispatch:
 
 jobs:
-  getVersion:
-    name: get version
-    runs-on: ubuntu-latest
-    outputs:
-      fullSemVer: ${{ steps.gitversion.outputs.fullSemVer }}
-      majorMinorPatch: ${{ steps.gitversion.outputs.majorMinorPatch }}
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-  
-      - name: Install GitVersion
-        uses: gittools/actions/gitversion/setup@v3
-        with:
-          versionSpec: '5.x'
-
-      - name: Determine Version
-        id: gitversion
-        uses: gittools/actions/gitversion/execute@v3
-        
   buildMac:
     name: build mac 🍏
     runs-on: macos-latest
-    needs: getVersion
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -68,7 +55,10 @@ jobs:
       - run: flutter pub get
       
       - name: Build ipa
-        run: flutter build macos --release --build-name ${{ needs.getVersion.outputs.majorMinorPatch }} --build-number ${{ github.run_number }}
+        run: flutter build macos --release ${VERSION:+--build-name $VERSION --build-number $BUILD_NUMBER}
+        env:
+          VERSION: ${{ inputs.version }}
+          BUILD_NUMBER: ${{ inputs.build-number }}
 
       - name: Stage artifact file
         run: mv build/macos/Build/Products/Release/qr_code_generator.app  ${{ vars.MAC_ARTIFACT_PATH }}
@@ -86,7 +76,6 @@ jobs:
           security delete-keychain $RUNNER_TEMP/app-signing.keychain-db
           rm ~/Library/MobileDevice/Provisioning\ Profiles/build_pp.mobileprovision
 
-       
   uploadToTestFlight:
     name: upload to TestFlight
     runs-on: macos-latest
