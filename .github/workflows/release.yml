@@ -4,16 +4,84 @@ on:
   push:
     tags:
       - 'v*'
-      
+
 jobs:
-  github-pages:
-    uses: ./.github/workflows/release-github-pages.yml
+  version:
+    name: version from tag 🏷️
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      build-number: ${{ steps.version.outputs.build-number }}
+    steps:
+      - name: Parse tag
+        id: version
+        # The build number is derived from the version so that it only grows
+        # while the tags do: Google Play rejects a version code that is not
+        # higher than the previous one. MINOR and PATCH must stay below 1000.
+        run: |
+          if [[ ! "$GITHUB_REF_NAME" =~ ^v([0-9]+)\.([0-9]{1,3})\.([0-9]{1,3})$ ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME is not of the form vMAJOR.MINOR.PATCH"
+            exit 1
+          fi
+          major=$((10#${BASH_REMATCH[1]}))
+          minor=$((10#${BASH_REMATCH[2]}))
+          patch=$((10#${BASH_REMATCH[3]}))
+          echo "version=$major.$minor.$patch" >> "$GITHUB_OUTPUT"
+          echo "build-number=$((major * 1000000 + minor * 1000 + patch))" >> "$GITHUB_OUTPUT"
+
+  android:
+    needs: version
+    uses: ./.github/workflows/build-android.yml
+    with:
+      version: ${{ needs.version.outputs.version }}
+      build-number: ${{ needs.version.outputs.build-number }}
+    secrets: inherit
+
+  linux:
+    needs: version
+    uses: ./.github/workflows/build-linux.yml
+    with:
+      version: ${{ needs.version.outputs.version }}
+      build-number: ${{ needs.version.outputs.build-number }}
+
+  windows:
+    needs: version
+    uses: ./.github/workflows/build-windows.yml
+    with:
+      version: ${{ needs.version.outputs.version }}
+      build-number: ${{ needs.version.outputs.build-number }}
+
+  web:
+    needs: version
+    uses: ./.github/workflows/build-web.yml
+    with:
+      version: ${{ needs.version.outputs.version }}
+      build-number: ${{ needs.version.outputs.build-number }}
+
+  github-pages-build:
+    needs: version
+    uses: ./.github/workflows/build-github-pages.yml
+    with:
+      version: ${{ needs.version.outputs.version }}
+      build-number: ${{ needs.version.outputs.build-number }}
+
   github:
+    needs: [android, linux, windows, web]
     uses: ./.github/workflows/release-github.yml
+
+  github-pages:
+    needs: github-pages-build
+    permissions:
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/release-github-pages.yml
+
   google-play:
+    needs: android
     uses: ./.github/workflows/release-google-play.yml
     secrets:
       PLAY_STORE_CONFIG_JSON: ${{ secrets.PLAY_STORE_CONFIG_JSON }}
+
   testflight:
     if: false
     uses: ./.github/workflows/release-testflight.yml

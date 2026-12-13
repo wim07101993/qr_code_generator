@@ -1,20 +1,28 @@
-name: Release to goole play
+name: Release to google play
 
+# Publishes the app bundle that build-android.yml uploaded earlier in the
+# same workflow run.
 on:
   workflow_call:
     secrets:
       PLAY_STORE_CONFIG_JSON:
         required: true
-  workflow_dispatch:
 
 jobs:
-  promoteRelease:
-    name: promote on GooglePlay
+  uploadToGooglePlay:
+    name: upload to GooglePlay
     runs-on: ubuntu-latest
     steps:
-      - name: Promote Google Play Release Track
-        uses: kevin-david/promote-play-release@v1.2.0
+      - name: Download app bundle
+        uses: actions/download-artifact@v8
         with:
-          service-account-json-raw: ${{ secrets.PLAY_STORE_CONFIG_JSON }}
-          package-name: com.wimvanlaer.qr_code_generator
-          from-track: alpha
+          name: ${{ vars.ANDROID_AAB_ARTIFACT }}
+
+      - name: Upload to Google Play
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_STORE_CONFIG_JSON }}
+          packageName: com.wimvanlaer.qr_code_generator
+          releaseFiles: ${{ vars.ANDROID_APP_BUNDLE_ARTIFACT_PATH }}
+          status: completed
+          tracks: production
